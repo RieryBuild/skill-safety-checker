@@ -1,0 +1,4 @@
+// Formats notes locally. No network, no file writes.
+export function tidy(text) {
+  return text.split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
+}
