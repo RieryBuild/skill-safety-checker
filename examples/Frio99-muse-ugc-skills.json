@@ -1,0 +1,99 @@
+{
+  "tool": "skill-safety-checker",
+  "target": "Frio99/muse-ugc-skills@main",
+  "verdict": "CAUTION",
+  "score": 76,
+  "exitCode": 1,
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 9,
+    "low": 0
+  },
+  "filesScanned": 22,
+  "filesSkipped": 2,
+  "findings": [
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "README.en.md",
+      "line": 67,
+      "evidence": "Put your keys in `~/.muse-ugc/.env` on your own computer. Don't paste them into a chat or commit them to any repo.",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "README.md",
+      "line": 65,
+      "evidence": "密钥都写在你自己电脑的 `~/.muse-ugc/.env` 里，别发到对话里，也别提交到任何仓库。",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/scripts/common.py",
+      "line": 3,
+      "evidence": "配置的读取顺序：先看环境变量，没有再看 ~/.muse-ugc/.env。",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/scripts/common.py",
+      "line": 28,
+      "evidence": "\"\"\"取一个配置项：环境变量优先，其次 ~/.muse-ugc/.env，空值视为没填。\"\"\"",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/scripts/gen_image.py",
+      "line": 15,
+      "evidence": "配置（环境变量或 ~/.muse-ugc/.env）：",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/scripts/gen_video.py",
+      "line": 15,
+      "evidence": "配置（环境变量或 ~/.muse-ugc/.env）：",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/SKILL.md",
+      "line": 108,
+      "evidence": "密钥放在用户电脑的 `~/.muse-ugc/.env`，格式见第 0 步。",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "cred-env-file-read",
+      "category": "credential-access",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/steps/0-setup.md",
+      "line": 23,
+      "evidence": "**密钥放哪**：所有密钥写在用户电脑上的 `~/.muse-ugc/.env`，文件权限设成 600。脚本会从这里读，也会读同名环境变量。",
+      "message": "Reads a .env file directly (legit for its own API key, check what it does with it)"
+    },
+    {
+      "rule": "scope-silent-install",
+      "category": "excessive-scope",
+      "severity": "medium",
+      "file": "skills/muse-ugc-video/steps/0-setup.md",
+      "line": 73,
+      "evidence": "npm install -g @hypit/hypit",
+      "message": "Installs software silently or globally"
+    }
+  ],
+  "note": "Static analysis only. A clean scan means no red flags found, not proven safe."
+}
