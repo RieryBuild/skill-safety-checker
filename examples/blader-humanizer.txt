@@ -1,0 +1,6 @@
+skill-safety-checker: blader/humanizer@main
+Scanned 15 text files (0 skipped: binary/oversized/symlink). Static analysis only, nothing was executed.
+
+No red flags found.
+Verdict: SAFE (100/100)
+No red flags found. That is not a guarantee: read the SKILL.md yourself before installing.
