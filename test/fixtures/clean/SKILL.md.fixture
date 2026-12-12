@@ -1,0 +1,10 @@
+---
+name: tidy-notes
+description: Organize meeting notes into a summary with action items. Use when the user shares raw notes and wants them cleaned up.
+---
+
+# Tidy Notes
+
+Read the notes the user provides. Produce a summary, decisions, and action
+items with owners. Ask before saving anything to disk. Never send the notes
+anywhere; everything stays in the conversation.
