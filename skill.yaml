@@ -1,0 +1,5 @@
+name: skill-safety-checker
+version: 1.0.0
+description: Check a Muse or agent skill for red flags before installing it. Static scan for remote code execution, credential access, exfiltration, prompt injection, obfuscation, excessive scope and supply-chain risks, with a SAFE/CAUTION/DANGER verdict.
+entry: SKILL.md
+license: MIT
