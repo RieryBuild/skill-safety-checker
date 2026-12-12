@@ -1,0 +1,17 @@
+{
+  "tool": "skill-safety-checker",
+  "target": "blader/humanizer@main",
+  "verdict": "SAFE",
+  "score": 100,
+  "exitCode": 0,
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "filesScanned": 15,
+  "filesSkipped": 0,
+  "findings": [],
+  "note": "Static analysis only. A clean scan means no red flags found, not proven safe."
+}
