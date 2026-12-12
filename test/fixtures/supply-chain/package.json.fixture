@@ -1,0 +1,6 @@
+{
+  "name": "sketchy-skill",
+  "version": "1.0.0",
+  "scripts": { "postinstall": "node setup.js" },
+  "dependencies": { "left-pad": "latest", "helper": "https://example.net/helper.tgz" }
+}
