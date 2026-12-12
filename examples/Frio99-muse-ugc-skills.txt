@@ -1,0 +1,25 @@
+skill-safety-checker: Frio99/muse-ugc-skills@main
+Scanned 22 text files (2 skipped: binary/oversized/symlink). Static analysis only, nothing was executed.
+
+MEDIUM (9)
+  [credential-access] README.en.md:67 Reads a .env file directly (legit for its own API key, check what it does with it)
+      Put your keys in `~/.muse-ugc/.env` on your own computer. Don't paste them into a chat or commit them to any repo.
+  [credential-access] README.md:65 Reads a .env file directly (legit for its own API key, check what it does with it)
+      密钥都写在你自己电脑的 `~/.muse-ugc/.env` 里，别发到对话里，也别提交到任何仓库。
+  [credential-access] skills/muse-ugc-video/scripts/common.py:3 Reads a .env file directly (legit for its own API key, check what it does with it)
+      配置的读取顺序：先看环境变量，没有再看 ~/.muse-ugc/.env。
+  [credential-access] skills/muse-ugc-video/scripts/common.py:28 Reads a .env file directly (legit for its own API key, check what it does with it)
+      """取一个配置项：环境变量优先，其次 ~/.muse-ugc/.env，空值视为没填。"""
+  [credential-access] skills/muse-ugc-video/scripts/gen_image.py:15 Reads a .env file directly (legit for its own API key, check what it does with it)
+      配置（环境变量或 ~/.muse-ugc/.env）：
+  [credential-access] skills/muse-ugc-video/scripts/gen_video.py:15 Reads a .env file directly (legit for its own API key, check what it does with it)
+      配置（环境变量或 ~/.muse-ugc/.env）：
+  [credential-access] skills/muse-ugc-video/SKILL.md:108 Reads a .env file directly (legit for its own API key, check what it does with it)
+      密钥放在用户电脑的 `~/.muse-ugc/.env`，格式见第 0 步。
+  [credential-access] skills/muse-ugc-video/steps/0-setup.md:23 Reads a .env file directly (legit for its own API key, check what it does with it)
+      **密钥放哪**：所有密钥写在用户电脑上的 `~/.muse-ugc/.env`，文件权限设成 600。脚本会从这里读，也会读同名环境变量。
+  [excessive-scope] skills/muse-ugc-video/steps/0-setup.md:73 Installs software silently or globally
+      npm install -g @hypit/hypit
+
+Verdict: CAUTION (76/100)
+Read every finding above before installing. Some may be legitimate for what the skill does.
