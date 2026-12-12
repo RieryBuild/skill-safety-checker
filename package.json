@@ -1,0 +1,17 @@
+{
+  "name": "skill-safety-checker",
+  "version": "1.0.0",
+  "description": "Check a Muse or agent skill for red flags before you install it. Zero-dependency static scanner: remote code execution, credential access, exfiltration, prompt injection, obfuscation, supply chain.",
+  "type": "module",
+  "bin": {
+    "skill-safety-checker": "./skill-safety-checker.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "keywords": ["claude", "agent-skills", "skill", "security", "prompt-injection", "ai-agent", "scanner", "supply-chain"]
+}
